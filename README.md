@@ -1,84 +1,83 @@
 # TankWeb
 
-**Custom Electron-based web browser built for privacy, session control, and power-user workflows**
+**A lightweight, privacy-focused browser built with Electron**
 
-TankWeb pairs a custom dark-mode browser shell (`BaseWindow` + `WebContentsView`) with Chromium under the hood.  
-Each open tab runs in its own `WebContentsView` with clean IPC communication, giving you a fast foundation to layer in privacy controls, tab/session management, and local-first tools.
+TankWeb is a custom browser shell that puts you in control of your sessions, tabs, and data. Built on Electron’s modern `BaseWindow` + `WebContentsView` architecture, it gives you a clean foundation for privacy tools and power-user features.
 
 ![Electron](https://img.shields.io/badge/Electron-45%2B-blue)
 ![Node](https://img.shields.io/badge/Node.js-LTS-green)
 ![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20macOS%20%7C%20Linux-lightgrey)
+![Version](https://img.shields.io/badge/version-0.2.0--alpha-orange)
 
-## Features (Current v0.1.0-alpha)
+## Features
 
-- **Multi-tab browsing** – create, switch, and close tabs from a dark vertical sidebar
-- **Navigation controls** – Back, Forward, Reload, and URL bar with automatic `https://` prefixing
-- **Responsive `WebContentsView` layout** – automatically resizes the shell and active page view on window resize
-- **Sandboxed IPC architecture** – `contextIsolation: true`, `nodeIntegration: false`, and `sandbox: true` via `preload.js`
+### Browsing
+- Multi-tab support with drag-and-drop reordering
+- Frameless window with a clean custom titlebar
+- Back / Forward / Reload + smart address bar
+- Favicons and loading indicators on tabs
+- Keyboard shortcuts for common actions
 
-## Requirements
+### Adaptive Interface
+- Tab bar and toolbar automatically match the current page’s colors
+- Works on both light and dark websites
+- Can be toggled on or off
+- Smooth transitions when switching tabs
 
-| Component     | Notes                                      |
-|---------------|--------------------------------------------|
-| Node.js       | LTS (v24 or newer recommended)             |
-| Git           | For version control and cloning            |
-| Electron      | Installed via `npm install --save-dev electron` |
+### Privacy Tools
+- **Copy Clean URL** — strips tracking parameters while keeping useful ones
+- HTTPS indicator in the address bar
+- Optional sidebar for quick tab filtering
+
+### UI
+- Fully custom icon set
+- Progress bar on page load
+- Toast notifications
+- Dark theme with refined spacing and transitions
 
 ## Quick Start
 
 ```bash
-# Clone the repo
 git clone https://github.com/totallytxnk/TankWeb.git
 cd TankWeb
-
-# Install dependencies
 npm install
-
-# Run TankWeb
 npm start
 ```
 
-## Usage
+## Shortcuts
 
-1. Launch TankWeb with `npm start`.
-2. Type a URL into the address bar and press **Enter** to navigate.
-3. Click **+ New Tab** in the sidebar to open additional tabs.
-4. Click a tab in the sidebar to switch views, or hover and click **×** to close it.
-5. Use **←**, **→**, and **↻** in the top toolbar to move through tab history or reload.
+| Action              | Shortcut              |
+|---------------------|-----------------------|
+| New tab             | `Ctrl+T`              |
+| Close tab           | `Ctrl+W`              |
+| Next / Previous tab | `Ctrl+Tab` / `Ctrl+Shift+Tab` |
+| Focus address bar   | `Ctrl+L`              |
+| Reload              | `Ctrl+R`              |
+| Copy Clean URL      | `Ctrl+Shift+C`        |
+| Toggle sidebar      | `Ctrl+Shift+B`        |
 
 ## Project Structure
 
 ```text
 TankWeb/
-├── main.js         # BaseWindow, WebContentsView tab manager, and IPC handlers
-├── preload.js      # Safe contextBridge API exposed to the shell UI
-├── shell.html      # Dark sidebar + toolbar UI and tab renderer
-├── package.json    # Project scripts and Electron dependency
+├── main.js
+├── preload.js
+├── shell.html
+├── shell.js
+├── package.json
 └── README.md
 ```
 
-## How It Works
-
-Instead of modifying a raw Chromium C++ source tree from scratch, TankWeb uses Electron's `BaseWindow` and `WebContentsView` architecture:
-
-1. `main.js` creates the `BaseWindow` and a full-window `shellView` (`shell.html`) for chrome controls
-2. Each browser tab is a separate `WebContentsView` positioned beside the sidebar and below the toolbar
-3. `preload.js` exposes controlled `ipcRenderer` methods (`createTab`, `switchTab`, `closeTab`, `navigate`, etc.)
-4. Window `resize` and tab switch events recalculate bounds so the active page always fits cleanly
-
 ## Roadmap
 
-- [ ] Separate profiles (`work`, `school`, `personal`) and auto-wipe ephemeral sessions on tab close
-- [ ] Built-in ad & tracker blocker + live security radar side panel
-- [ ] Safe connection lock (HTTPS enforcement) and clean link copier (strip tracking params)
-- [ ] Download safety shield and identity/device masking
-- [ ] Quick action search bar (`Ctrl+K`) and custom new-tab dashboard
-- [ ] Side-by-side split screen and battery/memory tab sleeping
-- [ ] Clutter-free reader mode, pop-out mini video player, and night mode site transformer
-- [ ] Per-tab volume control + audio level visualizer and link/image hover previews
-- [ ] Slide-out notepad + clipboard history, full-page screenshot/annotation tool, and screen-time/distraction blocker
-- [ ] Private offline AI summarizer connected to a local model endpoint
+- Profiles and ephemeral sessions
+- Built-in tracker blocking
+- Command palette
+- Split view
+- Reader mode
+- Offline AI tools
+- Notes and clipboard history
 
 ## License
 
-MIT – see [LICENSE](LICENSE).
+MIT
